@@ -18,6 +18,12 @@ const subscribe=(callback:()=>void)=>{
   window.addEventListener(key,callback);
   return ()=>{window.removeEventListener("storage",callback);window.removeEventListener(key,callback);};
 };
+const serverSnapshot=()=>"";
+const subscribeDay=(callback:()=>void)=>{
+  const interval=window.setInterval(callback,30000);
+  window.addEventListener("focus",callback);
+  return ()=>{window.clearInterval(interval);window.removeEventListener("focus",callback);};
+};
 const snapshot=()=>{try{return localStorage.getItem(key)??"";}catch{return "";}};
 const statusLabels={structural:"구조 검증",review:"검토 대기",cooked:"조리 검증"};
 const sourceLabels={sample:"샘플",manual:"직접 등록",json:"JSON 가져오기",text:"텍스트 가져오기",ai:"AI"};
@@ -27,14 +33,15 @@ function draft():Recipe{
   return {id:crypto.randomUUID(),name:"",main:"",side:"",country:"한식",description:"",portions:4,prep:5,difficulty:"쉬움",protein:"",vegetables:[],method:"",ingredients:[],steps:[],equipment:[],tips:"",kids:"",nutrition:"",substitutions:"",leftovers:"",allergens:[],safety:"",image:"",source:"manual",status:"review",created:now,updated:now};
 }
 function KoreanDate({day}:{day:string}){
+  if(!day)return <>서울 기준</>;
   return <>{new Intl.DateTimeFormat("ko-KR",{timeZone:"Asia/Seoul",month:"long",day:"numeric",weekday:"long"}).format(new Date(day+"T12:00:00+09:00")).replace("일 ","일 · ")}</>;
 }
 export default function Page(){
-  const raw=useSyncExternalStore(subscribe,snapshot,()=>"");
+  const raw=useSyncExternalStore(subscribe,snapshot,serverSnapshot);
   let data=empty;
   try{if(raw)data=JSON.parse(raw) as Data;}catch{}
   const [tab,setTab]=useState<Tab>("홈");
-  const [day,setDay]=useState(seoulDay);
+  const day=useSyncExternalStore(subscribeDay,seoulDay,serverSnapshot);
   const [active,setActive]=useState<Recipe|null>(null);
   const [editor,setEditor]=useState<Recipe|null>(null);
   const [panel,setPanel]=useState<"import"|"profile"|null>(null);
@@ -56,12 +63,7 @@ export default function Page(){
     catch{setNotice("브라우저에 저장할 수 없어요. 저장 공간을 확인해 주세요.");return false;}
   }
   useEffect(()=>{
-    const refresh=()=>setDay(seoulDay());
-    const interval=window.setInterval(refresh,30000);
-    window.addEventListener("focus",refresh);
-    return ()=>{window.clearInterval(interval);window.removeEventListener("focus",refresh);};
-  },[]);
-  useEffect(()=>{
+    if(!day)return;
     try{
       const state=JSON.parse(localStorage.getItem(key)??JSON.stringify(empty)) as Data;
       if(!state.days[day]){
