@@ -6,3 +6,5 @@ GitHub 연결이 비어 있어 원격 저장소와 PR이 없다. Supabase와 Ver
 스케줄러, AI, 냉장고·장보기, 조리 모드 및 PWA에는 아직 착수하지 않았다.
 
 비공개 체험판 https://family-meal-planner-phase1.sunsweety7.chatgpt.site · 배포 소스 커밋 `a285bb3`.
+
+프로젝트 표시 이름은 마이레시피(myRecipe)다.

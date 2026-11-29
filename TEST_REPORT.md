@@ -13,3 +13,5 @@ Node.js 24 · Chromium · Codex Cloud.
 | Phase 2–6 기능 | 구현 전이라 미실행 |
 
 패키지 설치는 쓰기 가능한 npm 캐시로 재시도했다. Pretendard CDN 경로의 404는 배포 패키지로 교체했다. Playwright 실행 중 JSON import와 테스트의 경고 영역이 충돌하는 문제를 수정하고 재검증했다. Sites 관리형 내부 미리보기는 Next CLI와 플래그가 호환되지 않았다.
+
+프로젝트 이름 변경 후 정적 빌드 및 화면·문서 표기 확인.

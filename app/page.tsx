@@ -176,7 +176,7 @@ export default function Page(){
   const selected=data.recipes.find(r=>r.id===today.selected);
   const navigate=(next:Tab)=>{setTab(next);setOnlyFavorites(false);};
   return <>
-    <header className="top"><div className="top-inner"><button className="brand" onClick={()=>navigate("홈")}><span><CookingPot size={22}/></span>오늘, 뭐 먹지?</button><button className="profile" onClick={()=>setPanel("profile")} aria-label="가족 프로필"><UserRound size={20}/></button></div></header>
+    <header className="top"><div className="top-inner"><button className="brand" onClick={()=>navigate("홈")}><span><CookingPot size={22}/></span>마이레시피(myRecipe)</button><button className="profile" onClick={()=>setPanel("profile")} aria-label="가족 프로필"><UserRound size={20}/></button></div></header>
     <main>
       {tab==="홈"&&<>
         <section className="intro"><div className="date"><CalendarDays size={17}/> <KoreanDate day={day}/></div><h1>오늘 저녁, 뭐 먹지?</h1><p>우리 가족을 위한 따뜻한 저녁 식단을 골라보세요.</p></section>
