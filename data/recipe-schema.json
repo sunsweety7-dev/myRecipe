@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "main": {
+      "type": "string",
+      "minLength": 1
+    },
+    "side": {
+      "type": "string",
+      "minLength": 1
+    },
+    "country": {
+      "type": "string",
+      "enum": [
+        "한식",
+        "일식",
+        "양식",
+        "중식",
+        "인도식",
+        "동남아시아식"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "portions": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "prep": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 720
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": [
+        "쉬움",
+        "보통",
+        "어려움"
+      ]
+    },
+    "protein": {
+      "type": "string",
+      "minLength": 1
+    },
+    "vegetables": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "method": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ingredients": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "amount": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "seasoning": {
+            "default": false,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "amount",
+          "unit",
+          "seasoning"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "steps": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minutes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 720
+          },
+          "parallelGroup": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "text",
+          "minutes"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "equipment": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "tips": {
+      "type": "string"
+    },
+    "kids": {
+      "type": "string"
+    },
+    "nutrition": {
+      "type": "string"
+    },
+    "substitutions": {
+      "type": "string"
+    },
+    "leftovers": {
+      "type": "string"
+    },
+    "allergens": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "safety": {
+      "type": "string",
+      "minLength": 1
+    },
+    "image": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "sample",
+        "manual",
+        "json",
+        "text",
+        "ai"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "review",
+        "structural",
+        "cooked"
+      ]
+    },
+    "created": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+    },
+    "updated": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "main",
+    "side",
+    "country",
+    "description",
+    "portions",
+    "prep",
+    "difficulty",
+    "protein",
+    "vegetables",
+    "method",
+    "ingredients",
+    "steps",
+    "equipment",
+    "tips",
+    "kids",
+    "nutrition",
+    "substitutions",
+    "leftovers",
+    "allergens",
+    "safety",
+    "image",
+    "source",
+    "status",
+    "created",
+    "updated"
+  ],
+  "additionalProperties": false
+}

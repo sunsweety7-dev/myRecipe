@@ -1,0 +1,460 @@
+[
+  {
+    "id": "bb100000-0000-4000-8000-000000000001",
+    "name": "간장 닭다리살 덮밥",
+    "main": "간장 닭다리살 덮밥",
+    "side": "애호박 된장국",
+    "country": "한식",
+    "description": "달큰한 간장 소스로 볶은 닭고기를 따뜻한 밥 위에 올려요.",
+    "portions": 4,
+    "prep": 5,
+    "difficulty": "쉬움",
+    "protein": "닭다리살",
+    "vegetables": [
+      "애호박"
+    ],
+    "method": "볶기",
+    "ingredients": [
+      {
+        "name": "닭다리살",
+        "amount": 500,
+        "unit": "g",
+        "seasoning": false
+      },
+      {
+        "name": "애호박",
+        "amount": 240,
+        "unit": "g",
+        "seasoning": false
+      },
+      {
+        "name": "밥",
+        "amount": 4,
+        "unit": "공기",
+        "seasoning": false
+      },
+      {
+        "name": "간장",
+        "amount": 3,
+        "unit": "큰술",
+        "seasoning": true
+      },
+      {
+        "name": "된장",
+        "amount": 1,
+        "unit": "큰술",
+        "seasoning": true
+      },
+      {
+        "name": "물",
+        "amount": 600,
+        "unit": "ml",
+        "seasoning": false
+      }
+    ],
+    "steps": [
+      {
+        "text": "닭다리살을 한입 크기로 썰어 간장 양념에 볶고 밥 위에 올려요.",
+        "minutes": 15,
+        "parallelGroup": 1
+      },
+      {
+        "text": "애호박을 넣어 된장국을 끓여요.",
+        "minutes": 8,
+        "parallelGroup": 1
+      }
+    ],
+    "equipment": [
+      "칼",
+      "도마",
+      "프라이팬",
+      "냄비"
+    ],
+    "tips": "채소를 먼저 손질하고 메인 요리를 익히는 동안 사이드를 준비해요.",
+    "kids": "보호자와 함께 차가운 채소를 씻고 식탁을 차려요.",
+    "nutrition": "단백질 식재료와 채소를 함께 제공해요. 정량 영양값은 계산하지 않았어요.",
+    "substitutions": "알레르기와 조리 시간을 다시 확인한 후 냉장고에 있는 비슷한 채소로 바꿀 수 있어요.",
+    "leftovers": "남은 요리는 2시간 이내에 밀폐 용기에 담아 냉장해요.",
+    "allergens": [
+      "대두",
+      "밀"
+    ],
+    "safety": "닭고기 중심 온도 74°C 이상을 확인해요.",
+    "image": "/meals/1.webp",
+    "source": "sample",
+    "status": "structural",
+    "created": "2026-11-29T00:00:00.000Z",
+    "updated": "2026-11-29T00:00:00.000Z"
+  },
+  {
+    "id": "bb100000-0000-4000-8000-000000000002",
+    "name": "레몬 버터 연어구이",
+    "main": "레몬 버터 연어구이",
+    "side": "브로콜리 찜",
+    "country": "일식",
+    "description": "레몬 향이 은은한 연어에 아삭한 브로콜리를 곁들여요.",
+    "portions": 4,
+    "prep": 5,
+    "difficulty": "쉬움",
+    "protein": "연어",
+    "vegetables": [
+      "브로콜리"
+    ],
+    "method": "굽기",
+    "ingredients": [
+      {
+        "name": "연어",
+        "amount": 500,
+        "unit": "g",
+        "seasoning": false
+      },
+      {
+        "name": "브로콜리",
+        "amount": 240,
+        "unit": "g",
+        "seasoning": false
+      },
+      {
+        "name": "버터",
+        "amount": 20,
+        "unit": "g",
+        "seasoning": true
+      },
+      {
+        "name": "레몬",
+        "amount": 1,
+        "unit": "개",
+        "seasoning": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "연어를 팬에 굽고 버터와 레몬즙을 곁들여요.",
+        "minutes": 20,
+        "parallelGroup": 1
+      },
+      {
+        "text": "브로콜리를 송이로 나눠 쪄요.",
+        "minutes": 8,
+        "parallelGroup": 1
+      }
+    ],
+    "equipment": [
+      "칼",
+      "도마",
+      "프라이팬",
+      "냄비"
+    ],
+    "tips": "채소를 먼저 손질하고 메인 요리를 익히는 동안 사이드를 준비해요.",
+    "kids": "보호자와 함께 차가운 채소를 씻고 식탁을 차려요.",
+    "nutrition": "단백질 식재료와 채소를 함께 제공해요. 정량 영양값은 계산하지 않았어요.",
+    "substitutions": "알레르기와 조리 시간을 다시 확인한 후 냉장고에 있는 비슷한 채소로 바꿀 수 있어요.",
+    "leftovers": "남은 요리는 2시간 이내에 밀폐 용기에 담아 냉장해요.",
+    "allergens": [
+      "생선",
+      "우유"
+    ],
+    "safety": "연어 중심 온도 63°C 이상을 확인하고 가시를 제거해요.",
+    "image": "/meals/2.webp",
+    "source": "sample",
+    "status": "structural",
+    "created": "2026-11-29T00:00:00.000Z",
+    "updated": "2026-11-29T00:00:00.000Z"
+  },
+  {
+    "id": "bb100000-0000-4000-8000-000000000003",
+    "name": "허브 돼지안심 스테이크",
+    "main": "허브 돼지안심 스테이크",
+    "side": "구운 채소",
+    "country": "양식",
+    "description": "로즈마리 향의 돼지안심에 색색의 채소를 더해요.",
+    "portions": 4,
+    "prep": 5,
+    "difficulty": "쉬움",
+    "protein": "돼지안심",
+    "vegetables": [
+      "파프리카"
+    ],
+    "method": "굽기",
+    "ingredients": [
+      {
+        "name": "돼지안심",
+        "amount": 500,
+        "unit": "g",
+        "seasoning": false
+      },
+      {
+        "name": "파프리카",
+        "amount": 240,
+        "unit": "g",
+        "seasoning": false
+      },
+      {
+        "name": "로즈마리",
+        "amount": 1,
+        "unit": "작은술",
+        "seasoning": true
+      },
+      {
+        "name": "올리브유",
+        "amount": 1,
+        "unit": "큰술",
+        "seasoning": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "안심에 기름과 로즈마리를 묻혀 팬에 구워요.",
+        "minutes": 25,
+        "parallelGroup": 1
+      },
+      {
+        "text": "파프리카를 잘라 팬에서 따로 구워요.",
+        "minutes": 8,
+        "parallelGroup": 1
+      }
+    ],
+    "equipment": [
+      "칼",
+      "도마",
+      "프라이팬"
+    ],
+    "tips": "채소를 먼저 손질하고 메인 요리를 익히는 동안 사이드를 준비해요.",
+    "kids": "보호자와 함께 차가운 채소를 씻고 식탁을 차려요.",
+    "nutrition": "단백질 식재료와 채소를 함께 제공해요. 정량 영양값은 계산하지 않았어요.",
+    "substitutions": "알레르기와 조리 시간을 다시 확인한 후 냉장고에 있는 비슷한 채소로 바꿀 수 있어요.",
+    "leftovers": "남은 요리는 2시간 이내에 밀폐 용기에 담아 냉장해요.",
+    "allergens": [],
+    "safety": "통살 중심 온도 63°C 이상에 도달한 후 3분간 휴지해요.",
+    "image": "/meals/3.webp",
+    "source": "sample",
+    "status": "structural",
+    "created": "2026-11-29T00:00:00.000Z",
+    "updated": "2026-11-29T00:00:00.000Z"
+  },
+  {
+    "id": "bb100000-0000-4000-8000-000000000004",
+    "name": "소고기 브로콜리 덮밥",
+    "main": "소고기 볶음 덮밥",
+    "side": "오이무침",
+    "country": "중식",
+    "description": "얇게 썬 소고기에 아삭한 오이를 곁들여요.",
+    "portions": 4,
+    "prep": 5,
+    "difficulty": "쉬움",
+    "protein": "소고기",
+    "vegetables": [
+      "오이"
+    ],
+    "method": "볶기",
+    "ingredients": [
+      {
+        "name": "소고기",
+        "amount": 500,
+        "unit": "g",
+        "seasoning": false
+      },
+      {
+        "name": "오이",
+        "amount": 240,
+        "unit": "g",
+        "seasoning": false
+      },
+      {
+        "name": "밥",
+        "amount": 4,
+        "unit": "공기",
+        "seasoning": false
+      },
+      {
+        "name": "간장",
+        "amount": 2,
+        "unit": "큰술",
+        "seasoning": true
+      },
+      {
+        "name": "식초",
+        "amount": 1,
+        "unit": "큰술",
+        "seasoning": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "소고기와 간장을 센 불에 볶아 밥에 올려요.",
+        "minutes": 20,
+        "parallelGroup": 1
+      },
+      {
+        "text": "오이를 얇게 썰어 식초로 가볍게 무쳐요.",
+        "minutes": 8,
+        "parallelGroup": 1
+      }
+    ],
+    "equipment": [
+      "칼",
+      "도마",
+      "프라이팬"
+    ],
+    "tips": "채소를 먼저 손질하고 메인 요리를 익히는 동안 사이드를 준비해요.",
+    "kids": "보호자와 함께 차가운 채소를 씻고 식탁을 차려요.",
+    "nutrition": "단백질 식재료와 채소를 함께 제공해요. 정량 영양값은 계산하지 않았어요.",
+    "substitutions": "알레르기와 조리 시간을 다시 확인한 후 냉장고에 있는 비슷한 채소로 바꿀 수 있어요.",
+    "leftovers": "남은 요리는 2시간 이내에 밀폐 용기에 담아 냉장해요.",
+    "allergens": [
+      "대두",
+      "밀"
+    ],
+    "safety": "생고기용 도마와 채소용 도마를 구분해요.",
+    "image": "/meals/4.webp",
+    "source": "sample",
+    "status": "structural",
+    "created": "2026-11-29T00:00:00.000Z",
+    "updated": "2026-11-29T00:00:00.000Z"
+  },
+  {
+    "id": "bb100000-0000-4000-8000-000000000005",
+    "name": "토마토 병아리콩 카레",
+    "main": "병아리콩 카레",
+    "side": "토마토 샐러드",
+    "country": "인도식",
+    "description": "병아리콩으로 걸쭉하게 끓인 순한 카레예요.",
+    "portions": 4,
+    "prep": 5,
+    "difficulty": "쉬움",
+    "protein": "병아리콩",
+    "vegetables": [
+      "토마토"
+    ],
+    "method": "끓이기",
+    "ingredients": [
+      {
+        "name": "병아리콩",
+        "amount": 500,
+        "unit": "g",
+        "seasoning": false
+      },
+      {
+        "name": "토마토",
+        "amount": 240,
+        "unit": "g",
+        "seasoning": false
+      },
+      {
+        "name": "카레 가루",
+        "amount": 2,
+        "unit": "큰술",
+        "seasoning": true
+      },
+      {
+        "name": "물",
+        "amount": 250,
+        "unit": "ml",
+        "seasoning": false
+      }
+    ],
+    "steps": [
+      {
+        "text": "삶은 콩과 토마토를 카레 가루와 함께 끓여요.",
+        "minutes": 20,
+        "parallelGroup": 1
+      },
+      {
+        "text": "토마토를 별도로 잘라 샐러드로 내요.",
+        "minutes": 8,
+        "parallelGroup": 1
+      }
+    ],
+    "equipment": [
+      "칼",
+      "도마",
+      "프라이팬",
+      "냄비"
+    ],
+    "tips": "채소를 먼저 손질하고 메인 요리를 익히는 동안 사이드를 준비해요.",
+    "kids": "보호자와 함께 차가운 채소를 씻고 식탁을 차려요.",
+    "nutrition": "단백질 식재료와 채소를 함께 제공해요. 정량 영양값은 계산하지 않았어요.",
+    "substitutions": "알레르기와 조리 시간을 다시 확인한 후 냉장고에 있는 비슷한 채소로 바꿀 수 있어요.",
+    "leftovers": "남은 요리는 2시간 이내에 밀폐 용기에 담아 냉장해요.",
+    "allergens": [],
+    "safety": "통조림은 손상 여부를 확인하고 남은 음식은 냉장해요.",
+    "image": "/meals/5.webp",
+    "source": "sample",
+    "status": "structural",
+    "created": "2026-11-29T00:00:00.000Z",
+    "updated": "2026-11-29T00:00:00.000Z"
+  },
+  {
+    "id": "bb100000-0000-4000-8000-000000000006",
+    "name": "라임 두부 덮밥",
+    "main": "라임 두부 볶음밥",
+    "side": "오이 라임 샐러드",
+    "country": "동남아시아식",
+    "description": "라임의 산미를 더한 두부에 시원한 오이를 곁들여요.",
+    "portions": 4,
+    "prep": 5,
+    "difficulty": "쉬움",
+    "protein": "두부",
+    "vegetables": [
+      "오이"
+    ],
+    "method": "볶기",
+    "ingredients": [
+      {
+        "name": "두부",
+        "amount": 500,
+        "unit": "g",
+        "seasoning": false
+      },
+      {
+        "name": "오이",
+        "amount": 240,
+        "unit": "g",
+        "seasoning": false
+      },
+      {
+        "name": "밥",
+        "amount": 4,
+        "unit": "공기",
+        "seasoning": false
+      },
+      {
+        "name": "라임",
+        "amount": 2,
+        "unit": "개",
+        "seasoning": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "두부를 노릇하게 구워 밥에 올리고 라임즙을 뿌려요.",
+        "minutes": 15,
+        "parallelGroup": 1
+      },
+      {
+        "text": "오이를 잘라 라임즙을 살짝 넣어요.",
+        "minutes": 8,
+        "parallelGroup": 1
+      }
+    ],
+    "equipment": [
+      "칼",
+      "도마",
+      "프라이팬"
+    ],
+    "tips": "채소를 먼저 손질하고 메인 요리를 익히는 동안 사이드를 준비해요.",
+    "kids": "보호자와 함께 차가운 채소를 씻고 식탁을 차려요.",
+    "nutrition": "단백질 식재료와 채소를 함께 제공해요. 정량 영양값은 계산하지 않았어요.",
+    "substitutions": "알레르기와 조리 시간을 다시 확인한 후 냉장고에 있는 비슷한 채소로 바꿀 수 있어요.",
+    "leftovers": "남은 요리는 2시간 이내에 밀폐 용기에 담아 냉장해요.",
+    "allergens": [
+      "대두"
+    ],
+    "safety": "개봉한 두부는 소비기한과 보관 조건을 확인해요.",
+    "image": "/meals/6.webp",
+    "source": "sample",
+    "status": "structural",
+    "created": "2026-11-29T00:00:00.000Z",
+    "updated": "2026-11-29T00:00:00.000Z"
+  }
+]
