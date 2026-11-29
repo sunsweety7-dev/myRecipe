@@ -100,9 +100,9 @@ dialog pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f7e8e4;color:
 .json-editor{margin:15px 0}
 @media(min-width:851px) and (max-width:1359px) and (max-height:900px){
   .top-inner{height:66px}
-  .intro{padding-block:30px 28px}
+  .intro{padding-block:20px 18px}
   h1{font-size:clamp(37px,4.7vw,56px)}
   .section-top{margin-bottom:16px}
-  .meal-photo{aspect-ratio:1.92}
+  .meal-photo{aspect-ratio:2.10}
 }
 html{scroll-padding-bottom:85px}

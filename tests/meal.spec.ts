@@ -47,6 +47,12 @@ for(const [width,height,columns] of [[390,844,1],[820,1180,2],[1180,820,3]]){
     await expect(page.getByRole("navigation")).toBeVisible();
     expect(await page.locator(".meal-grid").evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length)).toBe(columns);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
+    if(columns===3){
+      await page.evaluate(()=>document.fonts.ready);
+      const action=await page.locator(".choose").first().boundingBox();
+      const navigation=await page.getByRole("navigation").boundingBox();
+      expect(action!.y+action!.height).toBeLessThanOrEqual(navigation!.y);
+    }
   });
 }
 
