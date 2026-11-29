@@ -3,6 +3,9 @@
 import Image from "next/image";
 import {useEffect,useState,useSyncExternalStore,type FormEvent} from "react";
 import {ArrowUpRight, CalendarDays, Clock3, CookingPot, Heart, House, Plus, Refrigerator, RotateCw, ShoppingBasket, Sparkles, UserRound, UsersRound, X, Search, BookOpen, Leaf, ChevronRight} from "lucide-react";
+import type {User} from "@supabase/supabase-js";
+import {supabase,type MealData} from "../lib/cloud";
+import {useCloudState,useCloudUser} from "../lib/use-cloud";
 import seed from "../data/recipes.json";
 import {countries,duplicate,fromText,recipeSchema,recommended,scaled,seoulDay,times,type Recipe} from "../lib/recipes";
 
@@ -11,7 +14,7 @@ const key="family-meal-planner-v1";
 const tabs=[["홈",House],["레시피",BookOpen],["냉장고",Refrigerator],["장보기",ShoppingBasket],["식단",CalendarDays]] as const;
 type Tab=typeof tabs[number][0];
 type Day={ids:string[];selected?:string};
-type Data={recipes:Recipe[];favorites:string[];days:Record<string,Day>};
+type Data=MealData;
 const empty:Data={recipes:sample,favorites:[],days:{}};
 const subscribe=(callback:()=>void)=>{
   window.addEventListener("storage",callback);
@@ -37,9 +40,18 @@ function KoreanDate({day}:{day:string}){
   return <>{new Intl.DateTimeFormat("ko-KR",{timeZone:"Asia/Seoul",month:"long",day:"numeric",weekday:"long"}).format(new Date(day+"T12:00:00+09:00")).replace("일 ","일 · ")}</>;
 }
 export default function Page(){
+  const user=useCloudUser();
+  return <Planner key={user?.id??"demo"} user={user}/>;
+}
+function Planner({user}:{user:User|null}){
+  const cloud=useCloudState(user);
   const raw=useSyncExternalStore(subscribe,snapshot,serverSnapshot);
   let data=empty;
-  try{if(raw)data=JSON.parse(raw) as Data;}catch{}
+  try{if(!user&&raw)data=JSON.parse(raw) as Data;}catch{}
+  if(user&&cloud.record){
+    const remote=cloud.record.data;
+    data=cloud.record.revision===0&&!remote.recipes.length?{...remote,recipes:sample}:remote;
+  }
   const [tab,setTab]=useState<Tab>("홈");
   const day=useSyncExternalStore(subscribeDay,seoulDay,serverSnapshot);
   const [active,setActive]=useState<Recipe|null>(null);
@@ -58,12 +70,20 @@ export default function Page(){
   const [error,setError]=useState("");
   const [confirmDelete,setConfirmDelete]=useState(false);
 
-  function save(next:Data){
+  async function save(next:Data){
+    if(user){
+      const result=await cloud.save(next);
+      if(result){
+        if(active||editor||panel)setError(result);
+        else setNotice(result);
+      }
+      return !result;
+    }
     try{localStorage.setItem(key,JSON.stringify(next));window.dispatchEvent(new Event(key));return true;}
     catch{setNotice("브라우저에 저장할 수 없어요. 저장 공간을 확인해 주세요.");return false;}
   }
   useEffect(()=>{
-    if(!day)return;
+    if(!day||user)return;
     try{
       const state=JSON.parse(localStorage.getItem(key)??JSON.stringify(empty)) as Data;
       if(!state.days[day]){
@@ -71,7 +91,7 @@ export default function Page(){
         window.dispatchEvent(new Event(key));
       }
     }catch{/* The menu remains available in memory if browser storage is blocked. */}
-  },[day]);
+  },[day,user]);
   useEffect(()=>{
     if(!notice)return;
     const timer=setTimeout(()=>setNotice(""),4200);
@@ -85,21 +105,21 @@ export default function Page(){
     &&(!method||r.method===method)&&(!onlyFavorites||data.favorites.includes(r.id))
     &&[r.name,r.main,r.side,...r.ingredients.map(i=>i.name)].some(s=>s.toLowerCase().includes(query.toLowerCase().trim())));
   function setToday(next:Day){return save({...data,days:{...data.days,[day]:next}});}
-  function refresh(id?:string){
+  async function refresh(id?:string){
     const alternatives=recommended(data.recipes,today.ids);
     if(!alternatives.length){setNotice("새로 추천할 수 있는 레시피가 없어요.");return;}
     const ids=id?today.ids.map(item=>item===id?alternatives[0]:item):[...alternatives,...today.ids].slice(0,3);
-    if(setToday({...today,ids}))setNotice("오늘의 추천을 업데이트했어요.");
+    if(await setToday({...today,ids}))setNotice("오늘의 추천을 업데이트했어요.");
   }
-  function favorite(id:string){
+  async function favorite(id:string){
     const existed=data.favorites.includes(id);
-    if(save({...data,favorites:existed?data.favorites.filter(x=>x!==id):[...data.favorites,id]}))
+    if(await save({...data,favorites:existed?data.favorites.filter(x=>x!==id):[...data.favorites,id]}))
       setNotice(existed?"즐겨찾기에서 뺐어요.":"즐겨찾기에 담았어요.");
   }
-  function select(id:string){
-    if(setToday({...today,selected:id}))setNotice("오늘 저녁으로 저장했어요.");
+  async function select(id:string){
+    if(await setToday({...today,selected:id}))setNotice("오늘 저녁으로 저장했어요.");
   }
-  function show(recipe:Recipe){setActive(recipe);setPortions(recipe.portions);setConfirmDelete(false);}
+  function show(recipe:Recipe){setError("");setActive(recipe);setPortions(recipe.portions);setConfirmDelete(false);}
   function openEditor(recipe:Recipe){
     setEditingJson(JSON.stringify(recipe,null,2));setError("");setPanel(null);setActive(null);setEditor(recipe);
   }
@@ -112,18 +132,18 @@ export default function Page(){
       setError("");
     }catch{setError("아래 JSON 형식을 먼저 수정해 주세요.");}
   }
-  function storeRecipes(event:FormEvent){
+  async function storeRecipes(event:FormEvent){
     event.preventDefault();
     try{
       const value=JSON.parse(editingJson);
       for(const field of ["vegetables","equipment","allergens"]) if(Array.isArray(value[field])) value[field]=value[field].filter((entry:unknown)=>typeof entry!=="string"||entry.trim());
       const recipe=recipeSchema.parse({...value,id:editor!.id,created:editor!.created,updated:new Date().toISOString(),source:editor!.source,status:"review"});
       if(duplicate(recipe,data.recipes))throw new Error("이름이나 메인·사이드 조합이 같은 레시피가 있어요.");
-      if(!save({...data,recipes:[...data.recipes.filter(r=>r.id!==recipe.id),recipe]}))return;
+      if(!await save({...data,recipes:[...data.recipes.filter(r=>r.id!==recipe.id),recipe]}))return;
       setEditor(null);setTab("레시피");setNotice("검토 대기 레시피로 저장했어요.");
     }catch(e){setError(e instanceof SyntaxError?"JSON 형식을 확인해 주세요.":e instanceof Error?e.message:"저장할 수 없어요.");}
   }
-  function importJSON(){
+  async function importJSON(){
     try{
       const value=JSON.parse(input);
       const records=Array.isArray(value)?value:[value];
@@ -136,7 +156,7 @@ export default function Page(){
         if(duplicate(recipe,recipes))throw new Error(recipe.name+" 레시피가 이미 있어요.");
         recipes.push(recipe);
       }
-      if(!save({...data,recipes}))return;
+      if(!await save({...data,recipes}))return;
       setPanel(null);setTab("레시피");setNotice("검토 대기 레시피를 가져왔어요.");
     }catch(e){setError(e instanceof Error?e.message:"가져오기에 실패했어요.");}
   }
@@ -145,11 +165,11 @@ export default function Page(){
     const url=URL.createObjectURL(blob);
     const a=document.createElement("a");a.href=url;a.download="family-recipes.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
-  function remove(){
+  async function remove(){
     if(!active)return;
     const id=active.id;
     const days=Object.fromEntries(Object.entries(data.days).map(([date,d])=>[date,{ids:d.ids.filter(x=>x!==id),selected:d.selected===id?undefined:d.selected}]));
-    if(save({recipes:data.recipes.filter(r=>r.id!==id),favorites:data.favorites.filter(x=>x!==id),days})){
+    if(await save({recipes:data.recipes.filter(r=>r.id!==id),favorites:data.favorites.filter(x=>x!==id),days})){
       setActive(null);setNotice("레시피를 삭제했어요.");
     }
   }
@@ -178,7 +198,8 @@ export default function Page(){
   return <>
     <header className="top"><div className="top-inner"><button className="brand" onClick={()=>navigate("홈")}><span><CookingPot size={22}/></span>마이레시피(myRecipe)</button><button className="profile" onClick={()=>setPanel("profile")} aria-label="가족 프로필"><UserRound size={20}/></button></div></header>
     <main>
-      {tab==="홈"&&<>
+      {user&&!cloud.record&&<div className="empty" role="status">{cloud.error||"가족 데이터를 불러오는 중이에요."} {cloud.error&&<button className="outline" onClick={cloud.retry}>다시 연결</button>}</div>}
+      {(!user||cloud.record)&&tab==="홈"&&<>
         <section className="intro"><div className="date"><CalendarDays size={17}/> <KoreanDate day={day}/></div><h1>오늘 저녁, 뭐 먹지?</h1><p>우리 가족을 위한 따뜻한 저녁 식단을 골라보세요.</p></section>
         <section aria-labelledby="recommend-title">
           <div className="section-top"><div><h2 id="recommend-title">오늘의 추천 식단</h2><p>메인과 사이드를 함께, 30분 안에 준비해요.</p></div><button className="outline" onClick={()=>refresh()}><RotateCw size={16}/> <span>전체 다시 추천</span></button></div>
@@ -191,7 +212,7 @@ export default function Page(){
         </section>
         <button className="outline new-home" onClick={()=>openEditor(draft())}><Plus size={18}/> 레시피 등록</button>
       </>}
-      {tab==="레시피"&&<>
+      {(!user||cloud.record)&&tab==="레시피"&&<>
         <section className="intro"><div className="date"><BookOpen size={17}/> 레시피 라이브러리</div><h1>우리 집 레시피</h1><p>메뉴를 검색하거나 새로운 레시피를 모아보세요.</p></section>
         <div className="library-actions"><button className="primary" onClick={()=>openEditor(draft())}><Plus size={18}/> 레시피 등록</button><button className="outline" onClick={()=>{setPanel("import");setInput("");setError("");}}>가져오기</button><button className="outline" onClick={download}>JSON 내보내기</button></div>
         <div className="filters"><label className="search"><Search size={19}/><input placeholder="메뉴 또는 식재료 검색" aria-label="메뉴 또는 식재료 검색" value={query} onChange={e=>setQuery(e.target.value)}/></label>
@@ -203,13 +224,14 @@ export default function Page(){
         <p className="count">{filtered.length}개 레시피</p>
         {filtered.length?<div className="meal-grid">{filtered.map((r,i)=>card(r,i,false))}</div>:<p className="empty">조건에 맞는 레시피가 없어요.</p>}
       </>}
-      {tab==="식단"&&<><section className="intro"><div className="date"><CalendarDays size={17}/> <KoreanDate day={day}/></div><h1>오늘 저녁 식단</h1></section>{selected?<div className="meal-grid">{card(selected,0,false)}</div>:<p className="empty">홈에서 오늘 저녁 메뉴를 선택해 주세요.</p>}<h2 className="archive-title">날짜별 추천 기록</h2><div className="history">{Object.entries(data.days).sort(([a],[b])=>b.localeCompare(a)).map(([date,record])=><details key={date}><summary><KoreanDate day={date}/></summary><ul>{record.ids.flatMap(id=>{const recipe=data.recipes.find(r=>r.id===id);return recipe?[<li key={id}><button onClick={()=>show(recipe)}>{recipe.name}</button></li>]:[];})}</ul></details>)}</div></>}
+      {(!user||cloud.record)&&tab==="식단"&&<><section className="intro"><div className="date"><CalendarDays size={17}/> <KoreanDate day={day}/></div><h1>오늘 저녁 식단</h1></section>{selected?<div className="meal-grid">{card(selected,0,false)}</div>:<p className="empty">홈에서 오늘 저녁 메뉴를 선택해 주세요.</p>}<h2 className="archive-title">날짜별 추천 기록</h2><div className="history">{Object.entries(data.days).sort(([a],[b])=>b.localeCompare(a)).map(([date,record])=><details key={date}><summary><KoreanDate day={date}/></summary><ul>{record.ids.flatMap(id=>{const recipe=data.recipes.find(r=>r.id===id);return recipe?[<li key={id}><button onClick={()=>show(recipe)}>{recipe.name}</button></li>]:[];})}</ul></details>)}</div></>}
       {(tab==="냉장고"||tab==="장보기")&&<><section className="intro"><h1>{tab}</h1></section><div className="empty"><p>{tab==="냉장고"?"식재료 등록과 소비기한 관리는 Phase 3에서 제공할 예정이에요.":"선택한 식단의 장보기 목록은 Phase 3에서 제공할 예정이에요."}</p><button className="outline" onClick={()=>navigate("홈")}>홈으로 돌아가기</button></div></>}
     </main>
     <nav aria-label="하단 메뉴"><div>{tabs.map(([label,Icon])=><button key={label} aria-current={tab===label?"page":undefined} onClick={()=>navigate(label)}><Icon size={22}/><span>{label}</span></button>)}</div></nav>
     {notice&&<div className="toast" role="status">{notice}</div>}
     {(active||editor||panel)&&<Modal title={active?.name??(editor?"레시피 편집":panel==="profile"?"가족 프로필":"레시피 가져오기")} close={()=>{setActive(null);setEditor(null);setPanel(null);setError("");}}>
       {active&&<>
+        {error&&<p role="alert">{error}</p>}
         <p className="provenance">{sourceLabels[active.source]} · {statusLabels[active.status]}</p>
         <p>{active.description}</p><p><strong>{active.main}</strong> + {active.side} · {active.country}</p>
         <p>준비 {active.prep}분 · 조리 {times(active).cook}분 · 전체 {times(active).total}분 · {active.difficulty} · {active.method}</p>
@@ -254,9 +276,38 @@ export default function Page(){
         {error&&<pre role="alert">{error}</pre>}<button className="primary">저장</button></form>}
       {panel==="import"&&<><p>레시피 JSON 또는 제목과 재료·단계를 줄 단위로 붙여넣으세요.</p><p className="provenance">예시 형식 · 양파 100g / 1. 양파를 볶아요 (5분)</p><label className="field">가져올 내용<textarea rows={10} value={input} onChange={e=>setInput(e.target.value)}/></label><label className="field">JSON 파일 선택<input type="file" accept=".json,application/json" onChange={async e=>{const file=e.target.files?.[0];if(file)try{setInput(await file.text());}catch{setError("파일을 읽지 못했어요.");}}}/></label>{error&&<pre role="alert">{error}</pre>}
         <div className="library-actions"><button className="primary" onClick={importJSON}>JSON 가져오기</button><button className="outline" onClick={()=>{const parsed=fromText(input);if(!parsed.name){setError("제목과 레시피를 입력해 주세요.");return;}const recipe=draft();openEditor({...recipe,name:parsed.name,main:parsed.name,ingredients:parsed.ingredients,steps:parsed.steps,tips:parsed.unparsed.join("\n"),source:"text"});}}>텍스트 구조화</button></div></>}
-      {panel==="profile"&&<><p>기본 4인분 · Asia/Seoul</p><p>체험 데이터는 이 브라우저에 저장돼요. 가족 구성원 설정은 Phase 2에서 제공할 예정이에요.</p><button className="outline" onClick={()=>{setTab("레시피");setOnlyFavorites(true);setPanel(null);}}><Heart size={16}/> 즐겨찾기 보기</button></>}
+      {panel==="profile"&&<><p>기본 4인분 · Asia/Seoul</p><CloudProfile user={user}/><button className="outline" onClick={()=>{setTab("레시피");setOnlyFavorites(true);setPanel(null);}}><Heart size={16}/> 즐겨찾기 보기</button></>}
     </Modal>}
   </>;
+}
+function CloudProfile({user}:{user:User|null}){
+  const [email,setEmail]=useState("");
+  const [message,setMessage]=useState("");
+  const [busy,setBusy]=useState(false);
+  async function signIn(event:FormEvent){
+    event.preventDefault();
+    if(!supabase||busy)return;
+    setBusy(true);
+    try{
+      const {error}=await supabase.auth.signInWithOtp({email:email.trim(),options:{emailRedirectTo:window.location.origin+"/"}});
+      setMessage(error?"로그인 링크를 보내지 못했어요. 이메일과 연결 상태를 확인해 주세요.":"이메일로 보낸 로그인 링크를 이 브라우저에서 열어 주세요.");
+    }catch{setMessage("연결에 실패했어요. 잠시 후 다시 시도해 주세요.");}
+    finally{setBusy(false);}
+  }
+  const client=supabase;
+  if(!client)return <p>체험 데이터는 이 브라우저에 저장돼요.</p>;
+  if(user)return <><p>{user.email} · 가족 데이터는 계정에 저장돼요.</p><button className="outline" disabled={busy} onClick={async()=>{
+    setBusy(true);
+    try{const {error}=await client.auth.signOut({scope:"local"});if(error)setMessage("로그아웃을 완료하지 못했어요.");}
+    catch{setMessage("로그아웃을 완료하지 못했어요.");}
+    finally{setBusy(false);}
+  }}>로그아웃</button>{message&&<p role="status">{message}</p>}</>;
+  return <form onSubmit={signIn}>
+    <p>로그인하면 가족 데이터를 다른 기기에서도 볼 수 있어요. 체험 데이터는 이 브라우저에 따로 보관돼요.</p>
+    <label className="field">이메일<input type="email" autoComplete="email" required value={email} onChange={e=>setEmail(e.target.value)}/></label>
+    <button className="primary" disabled={busy}>로그인 링크 받기</button>
+    {message&&<p role="status">{message}</p>}
+  </form>;
 }
 function Modal({title,close,children}:{title:string;close:()=>void;children:React.ReactNode}){
   return <dialog ref={node=>{if(node&&!node.open)node.showModal();}} onCancel={e=>{e.preventDefault();close();}} aria-labelledby="modal-title">
